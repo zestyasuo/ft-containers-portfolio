@@ -34,7 +34,7 @@ ${TEST}: ${TEST_OBJ} | ${TEST_LOGS}
 	${CC} ${CFLAGS} $^ -o $@
 
 run : all
-	@./${NAME}
+	@./${NAME} 42
 	@./${TEST}
 
 ${OBJ_PATH} : 

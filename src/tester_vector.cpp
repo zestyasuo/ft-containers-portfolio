@@ -208,7 +208,7 @@ void test_vector()
     {
         int range_array[] = { 45, 87846, 12, 965, 5 };
 
-        std::vector<int>::iterator stl_iterator(&(range_array[0]));
+        int *stl_iterator = range_array;
         ft::vector<int>::iterator ft_iterator(&(range_array[0]));
 
         fs.open("./tester/vectors_output/constructor_range", std::fstream::in | std::fstream::out | std::fstream::trunc);
@@ -226,7 +226,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = { 45, 87846, 12, 965, 5 };\n";
-        fs << "std::vector<int>::iterator stl_iterator(&(range_array[0]));\n";
+        fs << "int *stl_iterator = range_array;\n";
         fs << "std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 5);\n";
         fs.close();
     }
@@ -235,7 +235,7 @@ void test_vector()
     {
         int range_array[] = { -89, 561, 874, 7777 , 987, -6 };
         
-        std::vector<int>::iterator stl_iterator(&(range_array[0]));
+        int *stl_iterator = range_array;
         ft::vector<int>::iterator ft_iterator(&(range_array[0]));
 
         std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 6);
@@ -256,7 +256,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = { -89, 561, 874, 7777 , 987, -6 };\n";
-        fs << "std::vector<int>::iterator stl_iterator(&(range_array[0]));\n";
+        fs << "int *stl_iterator = range_array;\n";
         fs << "std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 6);\n";
         fs << "std::vector<int> stl_copy_vector(stl_range_vector);\n";
         fs.close();
@@ -269,7 +269,7 @@ void test_vector()
     {
         int range_array[] = { 74, 569, -8822, 8515, 5 };
 
-        std::vector<int>::iterator stl_iterator(&(range_array[0]));
+        int *stl_iterator = range_array;
         ft::vector<int>::iterator ft_iterator(&(range_array[0]));
 
         std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 5);
@@ -290,7 +290,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = { 74, 569, -8822, 8515, 5 };\n";
-        fs << "std::vector<int>::iterator stl_iterator(&(range_array[0]));\n";
+        fs << "int *stl_iterator = range_array;\n";
         fs << "std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 5);\n";
         fs << "std::vector<int> stl_assign_vector = stl_range_vector;\n";
         fs.close();
@@ -303,7 +303,7 @@ void test_vector()
     {
         int range_array[] = { 87, 92, -5, 8984, 96 };
 
-        std::vector<int>::iterator stl_iterator(&(range_array[0]));
+        int *stl_iterator = range_array;
         ft::vector<int>::iterator ft_iterator(&(range_array[0]));
 
         std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 5);
@@ -326,7 +326,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = { 87, 92, -5, 8984, 96 };\n";
-        fs << "std::vector<int>::iterator stl_iterator(&(range_array[0]));\n";
+        fs << "int *stl_iterator = range_array;\n";
         fs << "std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 5);\n";
         fs << "int from_stl = *(stl_range_vector.begin());\n";
         fs << "    ^^^^^^^^\n";
@@ -338,7 +338,7 @@ void test_vector()
     {
         int range_array[] = { 87, 92, -5, 8984, 96 };
 
-        std::vector<int>::const_iterator stl_iterator(&(range_array[0]));
+        const int *stl_iterator = range_array;
         ft::vector<int>::const_iterator ft_iterator(&(range_array[0]));
 
         std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 5);
@@ -364,7 +364,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = { 87, 92, -5, 8984, 96 };\n";
-        fs << "std::vector<int>::const_iterator stl_iterator(&(range_array[0]));\n";
+        fs << "const int *stl_iterator = range_array;\n";
         fs << "std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 5);\n";
         fs << "std::vector<int>::const_iterator stl_const_it = stl_range_vector.begin();\n";
         fs << "int from_stl = *(stl_const_it);\n";
@@ -377,7 +377,7 @@ void test_vector()
     {
         int range_array[] = { 48, 967, 52, -45, -9, 956551, 44};
 
-        std::vector<int>::iterator stl_iterator(&(range_array[0]));
+        int *stl_iterator = range_array;
         ft::vector<int>::iterator ft_iterator(&(range_array[0]));
 
         std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 7);
@@ -400,7 +400,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = { 48, 967, 52, -45, -9, 956551, 44};\n";
-        fs << "std::vector<int>::iterator stl_iterator(&(range_array[0]));\n";
+        fs << "int *stl_iterator = range_array;\n";
         fs << "std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 7);\n";
         fs << "int from_stl = *(stl_range_vector.end() - 1);\n";
         fs << "    ^^^^^^^^\n";
@@ -412,7 +412,7 @@ void test_vector()
     {
         int range_array[] = { 95, 89, -6121, 48, 5 };
 
-        std::vector<int>::const_iterator stl_iterator(&(range_array[0]));
+        const int *stl_iterator = range_array;
         ft::vector<int>::const_iterator ft_iterator(&(range_array[0]));
 
         std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 5);
@@ -438,7 +438,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = { 95, 89, -6121, 48, 5 };\n";
-        fs << "std::vector<int>::const_iterator stl_iterator(&(range_array[0]));\n";
+        fs << "const int *stl_iterator = range_array;\n";
         fs << "std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 5);\n";
         fs << "ft::vector<int>::const_iterator ft_const_it = ft_range_vector.end() - 1;\n";
         fs << "int from_stl = *(stl_const_it);\n";
@@ -451,7 +451,7 @@ void test_vector()
     {
         int range_array[] = {250, -1200, -98657, 2, 34};
 
-        std::vector<int>::iterator stl_iterator(&(range_array[0]));
+        int *stl_iterator = range_array;
         ft::vector<int>::iterator ft_iterator(&(range_array[0]));
 
         std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 5);
@@ -474,7 +474,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {250, -1200, -98657, 2, 34};\n";
-        fs << "std::vector<int>::iterator stl_iterator(&(range_array[0]));\n";
+        fs << "int *stl_iterator = range_array;\n";
         fs << "std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 5);\n";
         fs << "int from_stl = *(stl_range_vector.rbegin());\n";
         fs << "    ^^^^^^^^\n";
@@ -486,7 +486,7 @@ void test_vector()
     {
         int range_array[] = { 958, -561, 54, 789, -8};
 
-        std::vector<int>::const_iterator stl_iterator(&(range_array[0]));
+        const int *stl_iterator = range_array;
         ft::vector<int>::const_iterator ft_iterator(&(range_array[0]));
 
         std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 5);
@@ -512,7 +512,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = { 958, -561, 54, 789, -8};\n";
-        fs << "std::vector<int>::const_iterator stl_iterator(&(range_array[0]));\n";
+        fs << "const int *stl_iterator = range_array;\n";
         fs << "std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 5);\n";
         fs << "std::vector<int>::const_reverse_iterator stl_const_it = stl_range_vector.rbegin();\n";
         fs << "int from_stl = *(stl_const_it);\n";
@@ -525,7 +525,7 @@ void test_vector()
     {
         int range_array[] = {78, -951, 562, 8, 745, 51236, 6987};
 
-        std::vector<int>::iterator stl_iterator(&(range_array[0]));
+        int *stl_iterator = range_array;
         ft::vector<int>::iterator ft_iterator(&(range_array[0]));
 
         std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 7);
@@ -548,7 +548,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {78, -951, 562, 8, 745, 51236, 6987};\n";
-        fs << "std::vector<int>::iterator stl_iterator(&(range_array[0]));\n";
+        fs << "int *stl_iterator = range_array;\n";
         fs << "std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 7);\n";
         fs << "int from_stl = *(stl_range_vector.rend() - 1);\n";
         fs << "    ^^^^^^^^\n";
@@ -560,7 +560,7 @@ void test_vector()
     {
         int range_array[] = { 8, -5615, 412, 89, 475};
 
-        std::vector<int>::const_iterator stl_iterator(&(range_array[0]));
+        const int *stl_iterator = range_array;
         ft::vector<int>::const_iterator ft_iterator(&(range_array[0]));
 
         std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 5);
@@ -586,7 +586,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = { 8, -5615, 412, 89, 475};\n";
-        fs << "std::vector<int>::const_iterator stl_iterator(&(range_array[0]));\n";
+        fs << "const int *stl_iterator = range_array;\n";
         fs << "std::vector<int> stl_range_vector(stl_iterator, stl_iterator + 5);\n";
         fs << "ft::vector<int>::const_reverse_iterator ft_const_it = ft_range_vector.rend() - 1;\n";
         fs << "int from_stl = *(stl_const_it);\n";
@@ -814,7 +814,7 @@ void test_vector()
     {
         int range_array[] = { 8, -5615, 412, 89, 475};
 
-        std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));
+        int *stl_iterator_beg = range_array;
         ft::vector<int>::iterator ft_iterator_beg(&(range_array[0]));
 
         std::vector<int> stl_operator(stl_iterator_beg, stl_iterator_beg + 5);
@@ -830,7 +830,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = { 8, -5615, 412, 89, 475};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));\n";
+        fs << "int *stl_iterator_beg = range_array;\n";
         fs << "std::vector<int> stl_operator(stl_iterator_beg, stl_iterator_beg + 5);\n";
         fs.close();
     }
@@ -839,7 +839,7 @@ void test_vector()
     {
         int range_array[] = {8, -98, 541, 53361, 9};
 
-        std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));
+        int *stl_iterator_beg = range_array;
         ft::vector<int>::iterator ft_iterator_beg(&(range_array[0]));
 
         std::vector<int> stl_operator(stl_iterator_beg, stl_iterator_beg + 5);
@@ -859,7 +859,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {8, -98, 541, 53361, 9};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));\n";
+        fs << "int *stl_iterator_beg = range_array;\n";
         fs << "std::vector<int> stl_operator(stl_iterator_beg, stl_iterator_beg + 5);\n";
         fs << "const int stl_const = stl_operator[1];\n";
         fs.close();
@@ -869,7 +869,7 @@ void test_vector()
     {
         int range_array[] = {8, -986, -8, 66, 7};
 
-        std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));
+        int *stl_iterator_beg = range_array;
         ft::vector<int>::iterator ft_iterator_beg(&(range_array[0]));
 
         std::vector<int> stl_at(stl_iterator_beg, stl_iterator_beg + 5);
@@ -885,7 +885,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {8, -986, -8, 66, 7};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));\n";
+        fs << "int *stl_iterator_beg = range_array;\n";
         fs << "std::vector<int> stl_at(stl_iterator_beg, stl_iterator_beg + 5);\n";
         fs.close();
     }    
@@ -894,7 +894,7 @@ void test_vector()
     {
         int range_array[] = {845, -9, 47, 4, -825};
 
-        std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));
+        int *stl_iterator_beg = range_array;
         ft::vector<int>::iterator ft_iterator_beg(&(range_array[0]));
 
         std::vector<int> stl_at(stl_iterator_beg, stl_iterator_beg + 5);
@@ -914,7 +914,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {845, -9, 47, 4, -825};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));\n";
+        fs << "int *stl_iterator_beg = range_array;\n";
         fs << "std::vector<int> stl_at(stl_iterator_beg, stl_iterator_beg + 5);\n";
         fs << "const int ft_const = ft_at.at(4);\n";
         fs.close();
@@ -924,7 +924,7 @@ void test_vector()
     {
         int range_array[] = {2, 0, 982, -9, 87};
 
-        std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));
+        int *stl_iterator_beg = range_array;
         ft::vector<int>::iterator ft_iterator_beg(&(range_array[0]));
 
         std::vector<int> stl_front(stl_iterator_beg, stl_iterator_beg + 5);
@@ -940,7 +940,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {2, 0, 982, -9, 87};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));\n";
+        fs << "int *stl_iterator_beg = range_array;\n";
         fs << "std::vector<int> stl_front(stl_iterator_beg, stl_iterator_beg + 5);\n";
         fs.close();
     }
@@ -949,7 +949,7 @@ void test_vector()
     {
         int range_array[] = {5589, -97, -98, -63, 8};
 
-        std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));
+        int *stl_iterator_beg = range_array;
         ft::vector<int>::iterator ft_iterator_beg(&(range_array[0]));
 
         std::vector<int> stl_front(stl_iterator_beg, stl_iterator_beg + 5);
@@ -969,7 +969,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {5589, -97, -98, -63, 8};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));\n";
+        fs << "int *stl_iterator_beg = range_array;\n";
         fs << "std::vector<int> stl_front(stl_iterator_beg, stl_iterator_beg + 5);\n";
         fs << "const int stl_const = stl_front.front();\n";
         fs.close();
@@ -979,7 +979,7 @@ void test_vector()
     {
         int range_array[] = {2, 0, 982, -9, 87};
 
-        std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));
+        int *stl_iterator_beg = range_array;
         ft::vector<int>::iterator ft_iterator_beg(&(range_array[0]));
 
         std::vector<int> stl_back(stl_iterator_beg, stl_iterator_beg + 5);
@@ -995,7 +995,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {2, 0, 982, -9, 87};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));\n";
+        fs << "int *stl_iterator_beg = range_array;\n";
         fs << "std::vector<int> stl_back(stl_iterator_beg, stl_iterator_beg + 5);\n";
         fs.close();
     }
@@ -1004,7 +1004,7 @@ void test_vector()
     {
         int range_array[] = {5589, -97, -98, -63, 8};
 
-        std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));
+        int *stl_iterator_beg = range_array;
         ft::vector<int>::iterator ft_iterator_beg(&(range_array[0]));
 
         std::vector<int> stl_back(stl_iterator_beg, stl_iterator_beg + 5);
@@ -1024,7 +1024,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {5589, -97, -98, -63, 8};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));\n";
+        fs << "int *stl_iterator_beg = range_array;\n";
         fs << "std::vector<int> stl_back(stl_iterator_beg, stl_iterator_beg + 5);\n";
         fs << "const int stl_const = stl_back.back();\n";
         fs.close();
@@ -1037,7 +1037,7 @@ void test_vector()
     {
         int range_array[] = {84, 522, -654, -7623, 4};
 
-        std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));
+        int *stl_iterator_beg = range_array;
         ft::vector<int>::iterator ft_iterator_beg(&(range_array[0]));
 
         std::vector<int> stl_assign;
@@ -1057,7 +1057,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {84, 522, -654, -7623, 4};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));\n";
+        fs << "int *stl_iterator_beg = range_array;\n";
         fs << "std::vector<int> stl_assign;\n";
         fs << "stl_assign.assign(stl_iterator_beg, stl_iterator_beg + 5);\n";
         fs.close();
@@ -1067,7 +1067,7 @@ void test_vector()
     {
         int range_array[] = {547, 98, -6, 0, 47};
 
-        std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));
+        int *stl_iterator_beg = range_array;
         ft::vector<int>::iterator ft_iterator_beg(&(range_array[0]));
 
         std::vector<int> stl_assign(42);
@@ -1087,7 +1087,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {547, 98, -6, 0, 47};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));\n";
+        fs << "int *stl_iterator_beg = range_array;\n";
         fs << "std::vector<int> stl_assign;\n";
         fs << "stl_assign.assign(stl_iterator_beg, stl_iterator_beg + 5);\n";
         fs.close();
@@ -1181,7 +1181,7 @@ void test_vector()
     {
         int range_array[] = {547, 98, -6, 0, 47};
 
-        std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));
+        int *stl_iterator_beg = range_array;
         ft::vector<int>::iterator ft_iterator_beg(&(range_array[0]));
 
         std::vector<int> stl_popback(stl_iterator_beg, stl_iterator_beg + 5);
@@ -1200,7 +1200,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {547, 98, -6, 0, 47};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));\n";
+        fs << "int *stl_iterator_beg = range_array;\n";
         fs << "stl_popback.pop_back();\n";
         fs.close();
     }
@@ -1209,7 +1209,7 @@ void test_vector()
     {
         int range_array[] = {478, 87, -85, 44, 7};
 
-        std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));
+        int *stl_iterator_beg = range_array;
         ft::vector<int>::iterator ft_iterator_beg(&(range_array[0]));
 
         std::vector<int> stl_insert(stl_iterator_beg, stl_iterator_beg + 5);
@@ -1229,7 +1229,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {478, 87, -85, 44, 7};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));\n";
+        fs << "int *stl_iterator_beg = range_array;\n";
         fs << "stl_insert.insert(stl_insert.begin() + 2, 9999);\n";
         fs.close();
     }
@@ -1238,7 +1238,7 @@ void test_vector()
     {
         int range_array[] = {47, 152, -325, 9, 14444};
 
-        std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));
+        int *stl_iterator_beg = range_array;
         ft::vector<int>::iterator ft_iterator_beg(&(range_array[0]));
 
         std::vector<int> stl_insert(stl_iterator_beg, stl_iterator_beg + 5);
@@ -1257,7 +1257,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {47, 152, -325, 9, 14444};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));\n";
+        fs << "int *stl_iterator_beg = range_array;\n";
         fs << "stl_insert.insert(stl_insert.begin() + 2, 6, 4269);\n";
         fs.close();
     }
@@ -1266,7 +1266,7 @@ void test_vector()
     {
         int range_array[] = {47, 152, -325, 9, 14444};
         
-        std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));
+        int *stl_iterator_beg = range_array;
         ft::vector<int>::iterator ft_iterator_beg(&(range_array[0]));
 
         std::vector<int> stl_insert(4);
@@ -1286,7 +1286,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {47, 152, -325, 9, 14444};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));\n";
+        fs << "int *stl_iterator_beg = range_array;\n";
         fs << "std::vector<int> stl_insert(4);\n";
         fs << "stl_insert.insert(stl_insert.end(), stl_iterator_beg, stl_iterator_beg + 5);\n";
         fs.close();
@@ -1296,7 +1296,7 @@ void test_vector()
     {
         int range_array[] = {47, 152, -325, 9, 14444};
 
-        std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));
+        int *stl_iterator_beg = range_array;
         ft::vector<int>::iterator ft_iterator_beg(&(range_array[0]));
 
         std::vector<int> stl_erase(stl_iterator_beg, stl_iterator_beg + 5);
@@ -1316,7 +1316,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {47, 152, -325, 9, 14444};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));\n";
+        fs << "int *stl_iterator_beg = range_array;\n";
         fs << "std::vector<int> stl_erase(stl_iterator_beg, stl_iterator_beg + 5);\n";
         fs << "stl_erase.erase(stl_erase.begin());\n";
         fs.close();
@@ -1326,7 +1326,7 @@ void test_vector()
     {
         int range_array[] = {1458, -98, 745, 62, 9};
 
-        std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));
+        int *stl_iterator_beg = range_array;
         ft::vector<int>::iterator ft_iterator_beg(&(range_array[0]));
 
         std::vector<int> stl_erase(stl_iterator_beg, stl_iterator_beg + 5);
@@ -1346,7 +1346,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {1458, -98, 745, 62, 9};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));\n";
+        fs << "int *stl_iterator_beg = range_array;\n";
         fs << "std::vector<int> stl_erase(stl_iterator_beg, stl_iterator_beg + 5);\n";
         fs << "stl_erase.erase(stl_erase.begin() + 1, stl_erase.end() - 2);\n";
         fs.close();
@@ -1357,8 +1357,8 @@ void test_vector()
         int range_array_one[] = {1458, -98, 745, 62, 9};
         int range_array_two[] = {478, 87, -15, 44, 7};
 
-        std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));
-        std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));
+        int *stl_iterator_beg_one = range_array_one;
+        int *stl_iterator_beg_two = range_array_two;
         ft::vector<int>::iterator ft_iterator_beg_one(&(range_array_one[0]));
         ft::vector<int>::iterator ft_iterator_beg_two(&(range_array_two[0]));
 
@@ -1388,8 +1388,8 @@ void test_vector()
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array_one[] = {1458, -98, 745, 62, 9};\n";
         fs << "int range_array_two[] = {478, 87, -15, 44, 7};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));\n";
+        fs << "int *stl_iterator_beg_one = range_array_one;\n";
+        fs << "int *stl_iterator_beg_two = range_array_two;\n";
         fs << "std::vector<int> stl_swap_one(stl_iterator_beg_one, stl_iterator_beg_one + 5);\n";
         fs << "std::vector<int> stl_swap_two(stl_iterator_beg_two, stl_iterator_beg_two + 5);\n";
         fs << "stl_swap_one.swap(stl_swap_two);\n";
@@ -1400,7 +1400,7 @@ void test_vector()
     {
         int range_array[] = {-455, 2, 1347, 75, 945};
 
-        std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));
+        int *stl_iterator_beg = range_array;
         ft::vector<int>::iterator ft_iterator_beg(&(range_array[0]));
 
         std::vector<int> stl_clear(stl_iterator_beg, stl_iterator_beg + 5);
@@ -1420,7 +1420,7 @@ void test_vector()
         fs << "\nCompared with:\n";
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array[] = {-455, 2, 1347, 75, 945};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg(&(range_array[0]));\n";
+        fs << "int *stl_iterator_beg = range_array;\n";
         fs << "std::vector<int> stl_clear(stl_iterator_beg, stl_iterator_beg + 5);\n";
         fs << "stl_clear.clear();\n";
         fs.close();
@@ -1436,8 +1436,8 @@ void test_vector()
         int range_array_one[] = {1458, -98, 745, 62, 9};
         int range_array_two[] = {1458, -98, 745, 62, 9};
 
-        std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));
-        std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));
+        int *stl_iterator_beg_one = range_array_one;
+        int *stl_iterator_beg_two = range_array_two;
         ft::vector<int>::iterator ft_iterator_beg_one(&(range_array_one[0]));
         ft::vector<int>::iterator ft_iterator_beg_two(&(range_array_two[0]));
 
@@ -1465,8 +1465,8 @@ void test_vector()
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array_one[] = {1458, -98, 745, 62, 9};\n";
         fs << "int range_array_two[] = {1458, -98, 745, 62, 9};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));\n";
+        fs << "int *stl_iterator_beg_one = range_array_one;\n";
+        fs << "int *stl_iterator_beg_two = range_array_two;\n";
         fs << "std::vector<int> stl_equal_one(stl_iterator_beg_one, stl_iterator_beg_one + 5);\n";
         fs << "std::vector<int> stl_equal_two(stl_iterator_beg_two, stl_iterator_beg_two + 5);\n";
         fs.close();
@@ -1477,8 +1477,8 @@ void test_vector()
         int range_array_one[] = {144, 335, 5, 0, -54};
         int range_array_two[] = {1458, -98, 745, 62, 9};
 
-        std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));
-        std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));
+        int *stl_iterator_beg_one = range_array_one;
+        int *stl_iterator_beg_two = range_array_two;
         ft::vector<int>::iterator ft_iterator_beg_one(&(range_array_one[0]));
         ft::vector<int>::iterator ft_iterator_beg_two(&(range_array_two[0]));
 
@@ -1506,8 +1506,8 @@ void test_vector()
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array_one[] = {144, 335, 5, 0, -54};\n";
         fs << "int range_array_two[] = {1458, -98, 745, 62, 9};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));\n";
+        fs << "int *stl_iterator_beg_one = range_array_one;\n";
+        fs << "int *stl_iterator_beg_two = range_array_two;\n";
         fs << "std::vector<int> stl_equal_one(stl_iterator_beg_one, stl_iterator_beg_one + 5);\n";
         fs << "std::vector<int> stl_equal_two(stl_iterator_beg_two, stl_iterator_beg_two + 5);\n";
         fs.close();
@@ -1518,8 +1518,8 @@ void test_vector()
         int range_array_one[] = {144, 335, 5, 0, -54};
         int range_array_two[] = {1458, -98, 745, 62, 9};
 
-        std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));
-        std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));
+        int *stl_iterator_beg_one = range_array_one;
+        int *stl_iterator_beg_two = range_array_two;
         ft::vector<int>::iterator ft_iterator_beg_one(&(range_array_one[0]));
         ft::vector<int>::iterator ft_iterator_beg_two(&(range_array_two[0]));
 
@@ -1547,8 +1547,8 @@ void test_vector()
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array_one[] = {144, 335, 5, 0, -54};\n";
         fs << "int range_array_two[] = {1458, -98, 745, 62, 9};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));\n";
+        fs << "int *stl_iterator_beg_one = range_array_one;\n";
+        fs << "int *stl_iterator_beg_two = range_array_two;\n";
         fs << "std::vector<int> stl_operator_one(stl_iterator_beg_one, stl_iterator_beg_one + 5);\n";
         fs << "std::vector<int> stl_operator_two(stl_iterator_beg_two, stl_iterator_beg_two + 5);\n";
         fs.close();
@@ -1559,8 +1559,8 @@ void test_vector()
         int range_array_one[] = {144, 335, 5, 0, -54};
         int range_array_two[] = {144, 335, 5, 0, -54};
 
-        std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));
-        std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));
+        int *stl_iterator_beg_one = range_array_one;
+        int *stl_iterator_beg_two = range_array_two;
         ft::vector<int>::iterator ft_iterator_beg_one(&(range_array_one[0]));
         ft::vector<int>::iterator ft_iterator_beg_two(&(range_array_two[0]));
 
@@ -1588,8 +1588,8 @@ void test_vector()
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array_one[] = {144, 335, 5, 0, -54};\n";
         fs << "int range_array_two[] = {144, 335, 5, 0, -54};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));\n";
+        fs << "int *stl_iterator_beg_one = range_array_one;\n";
+        fs << "int *stl_iterator_beg_two = range_array_two;\n";
         fs << "std::vector<int> stl_operator_one(stl_iterator_beg_one, stl_iterator_beg_one + 5);\n";
         fs << "std::vector<int> stl_operator_two(stl_iterator_beg_two, stl_iterator_beg_two + 5);\n";
         fs.close();
@@ -1600,8 +1600,8 @@ void test_vector()
         int range_array_one[] = {144, 335, 1, -98, 5};
         int range_array_two[] = {144, 335, 5, 0, -54};
 
-        std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));
-        std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));
+        int *stl_iterator_beg_one = range_array_one;
+        int *stl_iterator_beg_two = range_array_two;
         ft::vector<int>::iterator ft_iterator_beg_one(&(range_array_one[0]));
         ft::vector<int>::iterator ft_iterator_beg_two(&(range_array_two[0]));
 
@@ -1629,8 +1629,8 @@ void test_vector()
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array_one[] = {144, 335, 1, -98, 5};\n";
         fs << "int range_array_two[] = {144, 335, 5, 0, -54};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));\n";
+        fs << "int *stl_iterator_beg_one = range_array_one;\n";
+        fs << "int *stl_iterator_beg_two = range_array_two;\n";
         fs << "std::vector<int> stl_operator_one(stl_iterator_beg_one, stl_iterator_beg_one + 5);\n";
         fs << "std::vector<int> stl_operator_two(stl_iterator_beg_two, stl_iterator_beg_two + 5);\n";
         fs.close();
@@ -1641,8 +1641,8 @@ void test_vector()
         int range_array_one[] = {6780, 335, 1, -98, 5};
         int range_array_two[] = {144, 335, 5, 0, -54};
 
-        std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));
-        std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));
+        int *stl_iterator_beg_one = range_array_one;
+        int *stl_iterator_beg_two = range_array_two;
         ft::vector<int>::iterator ft_iterator_beg_one(&(range_array_one[0]));
         ft::vector<int>::iterator ft_iterator_beg_two(&(range_array_two[0]));
 
@@ -1670,8 +1670,8 @@ void test_vector()
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array_one[] = {6780, 335, 1, -98, 5};\n";
         fs << "int range_array_two[] = {144, 335, 5, 0, -54};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));\n";
+        fs << "int *stl_iterator_beg_one = range_array_one;\n";
+        fs << "int *stl_iterator_beg_two = range_array_two;\n";
         fs << "std::vector<int> stl_operator_one(stl_iterator_beg_one, stl_iterator_beg_one + 5);\n";
         fs << "std::vector<int> stl_operator_two(stl_iterator_beg_two, stl_iterator_beg_two + 5);\n";
         fs.close();
@@ -1682,8 +1682,8 @@ void test_vector()
         int range_array_one[] = {144, 335, 1, -98, 5};
         int range_array_two[] = {144, 335, 5, 0, -54};
 
-        std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));
-        std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));
+        int *stl_iterator_beg_one = range_array_one;
+        int *stl_iterator_beg_two = range_array_two;
         ft::vector<int>::iterator ft_iterator_beg_one(&(range_array_one[0]));
         ft::vector<int>::iterator ft_iterator_beg_two(&(range_array_two[0]));
 
@@ -1711,8 +1711,8 @@ void test_vector()
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array_one[] = {144, 335, 1, -98, 5};\n";
         fs << "int range_array_two[] = {144, 335, 5, 0, -54};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));\n";
+        fs << "int *stl_iterator_beg_one = range_array_one;\n";
+        fs << "int *stl_iterator_beg_two = range_array_two;\n";
         fs << "std::vector<int> stl_operator_one(stl_iterator_beg_one, stl_iterator_beg_one + 5);\n";
         fs << "std::vector<int> stl_operator_two(stl_iterator_beg_two, stl_iterator_beg_two + 5);\n";
         fs.close();
@@ -1723,8 +1723,8 @@ void test_vector()
         int range_array_one[] = {144, 335, 5, 0, -54};
         int range_array_two[] = {144, 335, 5, 0, -54};
 
-        std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));
-        std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));
+        int *stl_iterator_beg_one = range_array_one;
+        int *stl_iterator_beg_two = range_array_two;
         ft::vector<int>::iterator ft_iterator_beg_one(&(range_array_one[0]));
         ft::vector<int>::iterator ft_iterator_beg_two(&(range_array_two[0]));
 
@@ -1752,8 +1752,8 @@ void test_vector()
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array_one[] = {144, 335, 5, 0, -54};\n";
         fs << "int range_array_two[] = {144, 335, 5, 0, -54};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));\n";
+        fs << "int *stl_iterator_beg_one = range_array_one;\n";
+        fs << "int *stl_iterator_beg_two = range_array_two;\n";
         fs << "std::vector<int> stl_operator_one(stl_iterator_beg_one, stl_iterator_beg_one + 5);\n";
         fs << "std::vector<int> stl_operator_two(stl_iterator_beg_two, stl_iterator_beg_two + 5);\n";
         fs.close();
@@ -1764,8 +1764,8 @@ void test_vector()
         int range_array_one[] = {144, 9999, 5, 0, -54};
         int range_array_two[] = {144, 335, 5, 0, -54};
 
-        std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));
-        std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));
+        int *stl_iterator_beg_one = range_array_one;
+        int *stl_iterator_beg_two = range_array_two;
         ft::vector<int>::iterator ft_iterator_beg_one(&(range_array_one[0]));
         ft::vector<int>::iterator ft_iterator_beg_two(&(range_array_two[0]));
 
@@ -1793,8 +1793,8 @@ void test_vector()
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array_one[] = {144, 9999, 5, 0, -54};\n";
         fs << "int range_array_two[] = {144, 335, 5, 0, -54};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));\n";
+        fs << "int *stl_iterator_beg_one = range_array_one;\n";
+        fs << "int *stl_iterator_beg_two = range_array_two;\n";
         fs << "std::vector<int> stl_operator_one(stl_iterator_beg_one, stl_iterator_beg_one + 5);\n";
         fs << "std::vector<int> stl_operator_two(stl_iterator_beg_two, stl_iterator_beg_two + 5);\n";
         fs.close();
@@ -1805,8 +1805,8 @@ void test_vector()
         int range_array_one[] = {144, 9999, 5, 0, -54};
         int range_array_two[] = {144, 335, 5, 0, -54};
 
-        std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));
-        std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));
+        int *stl_iterator_beg_one = range_array_one;
+        int *stl_iterator_beg_two = range_array_two;
         ft::vector<int>::iterator ft_iterator_beg_one(&(range_array_one[0]));
         ft::vector<int>::iterator ft_iterator_beg_two(&(range_array_two[0]));
 
@@ -1834,8 +1834,8 @@ void test_vector()
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array_one[] = {144, 9999, 5, 0, -54};\n";
         fs << "int range_array_two[] = {144, 335, 5, 0, -54};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));\n";
+        fs << "int *stl_iterator_beg_one = range_array_one;\n";
+        fs << "int *stl_iterator_beg_two = range_array_two;\n";
         fs << "std::vector<int> stl_operator_one(stl_iterator_beg_one, stl_iterator_beg_one + 5);\n";
         fs << "std::vector<int> stl_operator_two(stl_iterator_beg_two, stl_iterator_beg_two + 5);\n";
         fs.close();
@@ -1846,8 +1846,8 @@ void test_vector()
         int range_array_one[] = {144, 335, 5, 0, -54};
         int range_array_two[] = {144, 335, 77, 0, -54};
 
-        std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));
-        std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));
+        int *stl_iterator_beg_one = range_array_one;
+        int *stl_iterator_beg_two = range_array_two;
         ft::vector<int>::iterator ft_iterator_beg_one(&(range_array_one[0]));
         ft::vector<int>::iterator ft_iterator_beg_two(&(range_array_two[0]));
 
@@ -1875,8 +1875,8 @@ void test_vector()
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array_one[] = {144, 335, 5, 0, -54};\n";
         fs << "int range_array_two[] = {144, 335, 77, 0, -54};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));\n";
+        fs << "int *stl_iterator_beg_one = range_array_one;\n";
+        fs << "int *stl_iterator_beg_two = range_array_two;\n";
         fs << "std::vector<int> stl_operator_one(stl_iterator_beg_one, stl_iterator_beg_one + 5);\n";
         fs << "std::vector<int> stl_operator_two(stl_iterator_beg_two, stl_iterator_beg_two + 5);\n";
         fs.close();
@@ -1887,8 +1887,8 @@ void test_vector()
         int range_array_one[] = {144, 335, 78, 0, -54};
         int range_array_two[] = {144, 335, 77, 0, -54};
 
-        std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));
-        std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));
+        int *stl_iterator_beg_one = range_array_one;
+        int *stl_iterator_beg_two = range_array_two;
         ft::vector<int>::iterator ft_iterator_beg_one(&(range_array_one[0]));
         ft::vector<int>::iterator ft_iterator_beg_two(&(range_array_two[0]));
 
@@ -1916,8 +1916,8 @@ void test_vector()
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array_one[] = {144, 335, 5, 0, -54};\n";
         fs << "int range_array_two[] = {144, 335, 77, 0, -54};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));\n";
+        fs << "int *stl_iterator_beg_one = range_array_one;\n";
+        fs << "int *stl_iterator_beg_two = range_array_two;\n";
         fs << "std::vector<int> stl_operator_one(stl_iterator_beg_one, stl_iterator_beg_one + 5);\n";
         fs << "std::vector<int> stl_operator_two(stl_iterator_beg_two, stl_iterator_beg_two + 5);\n";
         fs.close();
@@ -1928,8 +1928,8 @@ void test_vector()
         int range_array_one[] = {144, 335, 5, 0, -54};
         int range_array_two[] = {144, 335, 77, 0, -54};
 
-        std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));
-        std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));
+        int *stl_iterator_beg_one = range_array_one;
+        int *stl_iterator_beg_two = range_array_two;
         ft::vector<int>::iterator ft_iterator_beg_one(&(range_array_one[0]));
         ft::vector<int>::iterator ft_iterator_beg_two(&(range_array_two[0]));
 
@@ -1957,8 +1957,8 @@ void test_vector()
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array_one[] = {144, 335, 5, 0, -54};\n";
         fs << "int range_array_two[] = {144, 335, 77, 0, -54};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));\n";
+        fs << "int *stl_iterator_beg_one = range_array_one;\n";
+        fs << "int *stl_iterator_beg_two = range_array_two;\n";
         fs << "std::vector<int> stl_operator_one(stl_iterator_beg_one, stl_iterator_beg_one + 5);\n";
         fs << "std::vector<int> stl_operator_two(stl_iterator_beg_two, stl_iterator_beg_two + 5);\n";
         fs.close();
@@ -1969,8 +1969,8 @@ void test_vector()
         int range_array_one[] = {144, 335, 5, 0, -54};
         int range_array_two[] = {47, -98, 58, 611, -4};
 
-        std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));
-        std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));
+        int *stl_iterator_beg_one = range_array_one;
+        int *stl_iterator_beg_two = range_array_two;
         ft::vector<int>::iterator ft_iterator_beg_one(&(range_array_one[0]));
         ft::vector<int>::iterator ft_iterator_beg_two(&(range_array_two[0]));
 
@@ -1999,8 +1999,8 @@ void test_vector()
         fs << "¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯\n";
         fs << "int range_array_one[] = {144, 335, 5, 0, -54};\n";
         fs << "int range_array_two[] = {47, -98, 58, 611, -4};\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_one(&(range_array_one[0]));\n";
-        fs << "std::vector<int>::iterator stl_iterator_beg_two(&(range_array_two[0]));\n";
+        fs << "int *stl_iterator_beg_one = range_array_one;\n";
+        fs << "int *stl_iterator_beg_two = range_array_two;\n";
         fs << "std::vector<int> stl_swap_one(stl_iterator_beg_one, stl_iterator_beg_one + 5);\n";
         fs << "std::vector<int> stl_swap_two(stl_iterator_beg_two, stl_iterator_beg_two + 5);\n";
         fs.close();       

@@ -84,7 +84,7 @@ namespace ft
 			if (&other == this)
 				return *this;
 			clear();
-			insert(other.begin, other.end());
+			insert(other.begin(), other.end());
 			return *this;
 		}
 

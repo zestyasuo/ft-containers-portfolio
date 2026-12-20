@@ -3,3 +3,6 @@ containers
 .*
 tester/
 tests
+
+/common-core/
+/#common_core/
